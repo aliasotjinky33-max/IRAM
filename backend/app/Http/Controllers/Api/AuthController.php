@@ -7,9 +7,12 @@ use App\Models\AuditLog;
 use App\Models\Role;
 use App\Models\SystemSetting;
 use App\Models\User;
+use App\Notifications\PasswordResetNotification;
 use App\Notifications\VerifyEmailNotification;
+use Illuminate\Auth\Events\PasswordReset;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Hash;
+use Illuminate\Support\Facades\Password as PasswordBroker;
 use Illuminate\Support\Facades\RateLimiter;
 use Illuminate\Support\Str;
 use Illuminate\Validation\Rules\Password;
@@ -194,6 +197,77 @@ class AuthController extends Controller
         return response()->json([
             'message' => 'If an unverified account exists for that email, a new verification link has been sent.',
         ], 202);
+    }
+
+    public function forgotPassword(Request $request)
+    {
+        $request->merge([
+            'email' => Str::lower(trim((string) $request->email)),
+        ]);
+
+        $validated = $request->validate([
+            'email' => ['required', 'email', 'max:255'],
+        ]);
+
+        PasswordBroker::sendResetLink(
+            ['email' => $validated['email']],
+            function (User $user, string $token): void {
+                $user->notify(new PasswordResetNotification($token));
+            }
+        );
+
+        return response()->json([
+            'message' => 'If an account exists for that email, a password reset link has been sent.',
+        ], 202);
+    }
+
+    public function resetPassword(Request $request)
+    {
+        $request->merge([
+            'email' => Str::lower(trim((string) $request->email)),
+        ]);
+
+        $validated = $request->validate([
+            'token' => ['required', 'string'],
+            'email' => ['required', 'email', 'max:255'],
+            'password' => [
+                'required',
+                'confirmed',
+                Password::min(8)->letters()->numbers(),
+            ],
+        ]);
+
+        $status = PasswordBroker::reset(
+            $validated,
+            function (User $user, string $password) use ($request): void {
+                $user->forceFill([
+                    'password' => Hash::make($password),
+                    'remember_token' => Str::random(60),
+                ])->save();
+
+                $user->tokens()->delete();
+
+                event(new PasswordReset($user));
+
+                AuditLog::create([
+                    'user_id' => $user->id,
+                    'target_user_id' => $user->id,
+                    'action' => 'account_password_recovered',
+                    'description' => "Recovered the account password for {$user->email}.",
+                    'ip_address' => $request->ip(),
+                ]);
+            }
+        );
+
+        if ($status !== PasswordBroker::PASSWORD_RESET) {
+            return response()->json([
+                'message' => 'This password reset link is invalid or has expired. Request a new link and try again.',
+            ], 422);
+        }
+
+        return response()->json([
+            'message' => 'Your password has been reset successfully. You can now sign in.',
+        ]);
     }
 
     public function me(Request $request)

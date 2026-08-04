@@ -264,12 +264,20 @@ export default function LoginPage() {
                 </div>
 
                 <div>
-                  <label
-                    htmlFor="password"
-                    className="text-sm font-semibold text-[#514D46]"
-                  >
-                    Password
-                  </label>
+                  <div className="flex items-center justify-between gap-3">
+                    <label
+                      htmlFor="password"
+                      className="text-sm font-semibold text-[#514D46]"
+                    >
+                      Password
+                    </label>
+                    <Link
+                      href="/forgot-password"
+                      className="text-xs font-semibold text-[#075A3A] transition-colors hover:text-[#6B0F2B]"
+                    >
+                      Forgot password?
+                    </Link>
+                  </div>
 
                   <div className="relative mt-2">
                     <LockKeyhole className="pointer-events-none absolute left-4 top-1/2 h-5 w-5 -translate-y-1/2 text-[#A09582]" />
