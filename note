@@ -1,8 +1,10 @@
 
 This is all bash
-php artisan schedule:work
+
 npm run dev
-php artisan serve
+
+cd backend php artisan schedule:work
+cd backend php artisan queue:work --tries=3 --timeout=60
   
 
 
