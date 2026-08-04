@@ -323,7 +323,7 @@ export default function DocumentRequestsPage() {
 
     const intervalId = window.setInterval(() => {
       void silentlyRefresh();
-    }, 5000);
+    }, 30_000);
 
     function handleVisibilityChange() {
       if (document.visibilityState === "visible") {

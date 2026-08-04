@@ -197,7 +197,7 @@ export default function ArchiveUnfiledPage() {
       if (document.visibilityState === "visible") {
         void loadPage(searchRef.current, true);
       }
-    }, 5000);
+    }, 30_000);
 
     return () => {
       window.clearTimeout(timeoutId);

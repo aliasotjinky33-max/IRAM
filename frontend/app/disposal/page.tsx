@@ -168,7 +168,7 @@ export default function DisposalRepositoryPage() {
       if (document.visibilityState === "visible") {
         void loadRecords(searchRef.current, true);
       }
-    }, 5000);
+    }, 30_000);
 
     return () => {
       window.clearTimeout(timeoutId);

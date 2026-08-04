@@ -25,11 +25,19 @@ function VerifyEmailContent() {
   const hash = searchParams.get("hash");
   const expires = searchParams.get("expires");
   const signature = searchParams.get("signature");
+  const result = searchParams.get("result");
+  const resultMessage = searchParams.get("message") || "";
   const hasVerificationLink = Boolean(id && hash && expires && signature);
   const [state, setState] = useState<VerificationState>(
-    hasVerificationLink ? "verifying" : "instructions"
+    result === "verified"
+      ? "verified"
+      : result === "error"
+        ? "error"
+        : hasVerificationLink
+          ? "verifying"
+          : "instructions"
   );
-  const [message, setMessage] = useState("");
+  const [message, setMessage] = useState(resultMessage);
   const [email, setEmail] = useState(searchParams.get("email") || "");
   const [resending, setResending] = useState(false);
   const [resendMessage, setResendMessage] = useState("");

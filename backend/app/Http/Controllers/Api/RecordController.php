@@ -288,6 +288,20 @@ class RecordController extends Controller
         );
     }
 
+    private function maxSubmissionSizeMegabytes(): int
+    {
+        return max(
+            1,
+            min(
+                1000,
+                (int) SystemSetting::getValue(
+                    'max_submission_size_mb',
+                    20
+                )
+            )
+        );
+    }
+
     public function index(Request $request)
     {
         $user = $request->user();
@@ -398,6 +412,7 @@ class RecordController extends Controller
         }
 
         $maxFiles = $this->maxFilesPerSubmission();
+        $maxSubmissionSizeMb = $this->maxSubmissionSizeMegabytes();
         $requireRemarks = (bool) SystemSetting::getValue(
             'require_submission_remarks',
             false
@@ -429,6 +444,19 @@ class RecordController extends Controller
                 'nullable',
                 'array',
                 'max:'.$maxFiles,
+                function ($attribute, $files, $fail) use (
+                    $maxSubmissionSizeMb
+                ) {
+                    $totalBytes = collect($files)->sum(
+                        fn ($file) => $file instanceof \Illuminate\Http\UploadedFile
+                            ? (int) $file->getSize()
+                            : 0
+                    );
+
+                    if ($totalBytes > $maxSubmissionSizeMb * 1024 * 1024) {
+                        $fail("The combined file size may not exceed {$maxSubmissionSizeMb} MB per submission.");
+                    }
+                },
             ],
             'files.*' => $this->uploadedFileRules(),
         ], [

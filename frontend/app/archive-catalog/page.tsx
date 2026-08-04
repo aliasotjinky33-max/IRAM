@@ -235,7 +235,7 @@ export default function ArchiveCatalogPage() {
       ) {
         void loadCatalog(currentPage, search, true);
       }
-    }, 5000);
+    }, 30_000);
 
     return () => {
       window.clearInterval(intervalId);

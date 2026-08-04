@@ -57,7 +57,7 @@ class AccountVerificationAndActivationTest extends TestCase
 
                 return str_starts_with(
                     $mail->actionUrl,
-                    'http://localhost:3000/verify-email?'
+                    'http://localhost:3000/verify-email/confirm?'
                 );
             }
         );

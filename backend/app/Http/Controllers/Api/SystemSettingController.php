@@ -70,6 +70,7 @@ class SystemSettingController extends Controller
             'lock_archived_records',
             'disposal_grace_days',
             'max_upload_size_mb',
+            'max_submission_size_mb',
             'max_files_per_submission',
             'allowed_extensions',
         ];
@@ -149,6 +150,12 @@ class SystemSettingController extends Controller
                 'integer',
                 'min:1',
                 'max:100',
+            ],
+            'files.max_submission_size_mb' => [
+                'required',
+                'integer',
+                'min:1',
+                'max:1000',
             ],
             'files.max_files_per_submission' => [
                 'required',
@@ -577,6 +584,10 @@ class SystemSettingController extends Controller
 
             'files' => [
                 'max_upload_size_mb' => [
+                    'type' => 'integer',
+                    'is_public' => false,
+                ],
+                'max_submission_size_mb' => [
                     'type' => 'integer',
                     'is_public' => false,
                 ],

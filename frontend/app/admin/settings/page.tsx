@@ -44,6 +44,7 @@ type SettingsPayload = {
   };
   files: {
     max_upload_size_mb: number;
+    max_submission_size_mb: number;
     max_files_per_submission: number;
     allowed_extensions: string[];
   };
@@ -99,6 +100,7 @@ const defaultSettings: SettingsPayload = {
   },
   files: {
     max_upload_size_mb: 25,
+    max_submission_size_mb: 20,
     max_files_per_submission: 10,
     allowed_extensions: [
       "pdf",
@@ -1243,7 +1245,7 @@ function FileSettings({
         title="Upload limits"
         description="Set limits for uploaded record documents."
       >
-        <div className="grid gap-5 md:grid-cols-2">
+        <div className="grid gap-5 md:grid-cols-3">
           <Field label="Maximum file size" suffix="MB">
             <input
               type="number"
@@ -1253,6 +1255,22 @@ function FileSettings({
               onChange={(event) =>
                 onChange(
                   "max_upload_size_mb",
+                  Number(event.target.value)
+                )
+              }
+              className={inputClass}
+            />
+          </Field>
+
+          <Field label="Maximum submission size" suffix="MB">
+            <input
+              type="number"
+              min={1}
+              max={1000}
+              value={values.max_submission_size_mb}
+              onChange={(event) =>
+                onChange(
+                  "max_submission_size_mb",
                   Number(event.target.value)
                 )
               }

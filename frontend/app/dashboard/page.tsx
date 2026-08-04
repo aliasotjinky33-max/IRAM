@@ -214,7 +214,7 @@ export default function DashboardPage() {
 
     const intervalId = window.setInterval(
       refreshDashboard,
-      5000
+      30_000
     );
 
     function handleVisibilityChange() {

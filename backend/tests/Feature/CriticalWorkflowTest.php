@@ -86,6 +86,18 @@ class CriticalWorkflowTest extends TestCase
         );
         SystemSetting::setValue(
             'files',
+            'max_upload_size_mb',
+            25,
+            'integer'
+        );
+        SystemSetting::setValue(
+            'files',
+            'max_submission_size_mb',
+            20,
+            'integer'
+        );
+        SystemSetting::setValue(
+            'files',
             'max_files_per_submission',
             10,
             'integer'
@@ -140,6 +152,23 @@ class CriticalWorkflowTest extends TestCase
         ], ['Accept' => 'application/json'])
             ->assertUnprocessable()
             ->assertJsonValidationErrors('files');
+
+        $oversizedSubmission = collect(range(1, 2))
+            ->map(fn ($number) => UploadedFile::fake()->create(
+                "large-{$number}.pdf",
+                10_241,
+                'application/pdf'
+            ))
+            ->all();
+
+        $this->post('/api/records', [
+            ...$payload,
+            'title' => 'Oversized submission',
+            'remarks' => 'Combined size exceeds the configured limit.',
+            'files' => $oversizedSubmission,
+        ], ['Accept' => 'application/json'])
+            ->assertUnprocessable()
+            ->assertJsonValidationErrors('files');
     }
 
     public function test_client_settings_and_admin_review_permission_are_live(): void
@@ -169,6 +198,12 @@ class CriticalWorkflowTest extends TestCase
         );
         SystemSetting::setValue(
             'files',
+            'max_submission_size_mb',
+            20,
+            'integer'
+        );
+        SystemSetting::setValue(
+            'files',
             'max_files_per_submission',
             10,
             'integer'
@@ -185,6 +220,10 @@ class CriticalWorkflowTest extends TestCase
             ->assertJsonPath(
                 'settings.files.max_files_per_submission',
                 10
+            )
+            ->assertJsonPath(
+                'settings.files.max_submission_size_mb',
+                20
             )
             ->assertJsonMissingPath(
                 'settings.security.login_attempt_limit'

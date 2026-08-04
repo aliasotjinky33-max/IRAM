@@ -309,7 +309,7 @@ import { createPortal } from "react-dom";
 
       const intervalId = window.setInterval(() => {
         void silentlyRefreshRecords();
-      }, 5000);
+      }, 30_000);
 
       function handleVisibilityChange() {
         if (document.visibilityState === "visible") {

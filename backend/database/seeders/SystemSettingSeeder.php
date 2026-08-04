@@ -92,6 +92,13 @@ class SystemSettingSeeder extends Seeder
             ],
             [
                 'group' => 'files',
+                'key' => 'max_submission_size_mb',
+                'value' => '20',
+                'type' => 'integer',
+                'is_public' => false,
+            ],
+            [
+                'group' => 'files',
                 'key' => 'max_files_per_submission',
                 'value' => '10',
                 'type' => 'integer',

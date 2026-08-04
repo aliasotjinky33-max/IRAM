@@ -226,7 +226,7 @@ export default function RecordDetailsPage() {
 
     const intervalId = window.setInterval(() => {
       void silentlyRefreshRecord();
-    }, 5000);
+    }, 30_000);
 
     function handleVisibilityChange() {
       if (document.visibilityState === "visible") {

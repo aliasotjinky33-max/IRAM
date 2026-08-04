@@ -31,7 +31,7 @@ class VerifyEmailNotification extends Notification
         $query = [];
         parse_str((string) parse_url($verificationUrl, PHP_URL_QUERY), $query);
 
-        $frontendUrl = rtrim((string) config('iram.frontend_url'), '/').'/verify-email?'.http_build_query([
+        $frontendUrl = rtrim((string) config('iram.frontend_url'), '/').'/verify-email/confirm?'.http_build_query([
             'id' => $notifiable->getKey(),
             'hash' => sha1($notifiable->getEmailForVerification()),
             'expires' => $query['expires'] ?? '',

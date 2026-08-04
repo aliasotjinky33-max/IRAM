@@ -154,7 +154,7 @@ export default function ArchiveFolderBrowser({
       if (document.visibilityState === "visible") {
         void loadPage(searchRef.current, true);
       }
-    }, 5000);
+    }, 30_000);
     return () => {
       window.clearTimeout(timer);
       window.clearInterval(pollId);

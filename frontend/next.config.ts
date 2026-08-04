@@ -1,15 +1,18 @@
 import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
-  allowedDevOrigins: ["192.168.110.149"],
+  allowedDevOrigins: ["192.168.1.108"],
   experimental: {
     viewTransition: true,
+    // Multipart uploads can legitimately exceed Next's 30-second rewrite
+    // proxy default, especially when multiple users submit concurrently.
+    proxyTimeout: 300_000,
   },
   async rewrites() {
     return [
       {
         source: "/api/:path*",
-        destination: "http://127.0.0.1:8000/api/:path*",
+        destination: "http://127.0.0.1/iram-api/api/:path*",
       },
     ];
   },

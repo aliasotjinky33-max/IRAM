@@ -96,6 +96,8 @@ export default function CreateRecordPage() {
   const maxFiles = systemSettings.files.max_files_per_submission;
   const maxFileSize =
     systemSettings.files.max_upload_size_mb * 1024 * 1024;
+  const maxSubmissionSize =
+    systemSettings.files.max_submission_size_mb * 1024 * 1024;
   const allowedExtensions =
     systemSettings.files.allowed_extensions;
 
@@ -211,6 +213,19 @@ export default function CreateRecordPage() {
         resetFileInput();
         return;
       }
+    }
+
+    const addedFileSize = files.reduce(
+      (total, file) => total + file.size,
+      0
+    );
+
+    if (totalFileSize + addedFileSize > maxSubmissionSize) {
+      setFileError(
+        `The combined file size may not exceed ${systemSettings.files.max_submission_size_mb} MB per submission.`
+      );
+      resetFileInput();
+      return;
     }
 
     const newFiles: SelectedFile[] = files.map((file) => ({
@@ -472,7 +487,7 @@ export default function CreateRecordPage() {
                 <SectionTitle
                   number="2"
                   title="Record Files"
-                  subtitle={`Attach up to ${maxFiles} supporting documents, with a maximum size of ${systemSettings.files.max_upload_size_mb} MB per file.`}
+                  subtitle={`Attach up to ${maxFiles} supporting documents, with a maximum size of ${systemSettings.files.max_upload_size_mb} MB per file and ${systemSettings.files.max_submission_size_mb} MB total.`}
                 />
               </div>
 

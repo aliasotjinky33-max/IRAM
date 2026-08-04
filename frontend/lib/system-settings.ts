@@ -19,6 +19,7 @@ export type ClientSystemSettings = {
   };
   files: {
     max_upload_size_mb: number;
+    max_submission_size_mb: number;
     max_files_per_submission: number;
     allowed_extensions: string[];
   };
@@ -44,6 +45,7 @@ export const defaultClientSystemSettings: ClientSystemSettings = {
   },
   files: {
     max_upload_size_mb: 25,
+    max_submission_size_mb: 20,
     max_files_per_submission: 10,
     allowed_extensions: [
       "pdf",
