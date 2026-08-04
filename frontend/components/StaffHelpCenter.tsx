@@ -82,14 +82,11 @@ export default function StaffHelpCenter() {
       <button
         type="button"
         onClick={() => setOpen(true)}
-        className="fixed bottom-5 right-4 z-40 flex min-h-12 items-center gap-2 rounded-2xl bg-[#075A3A] px-3.5 text-sm font-extrabold text-white shadow-xl shadow-[#075A3A]/25 ring-1 ring-white/20 transition hover:-translate-y-1 hover:bg-[#043D28] hover:shadow-2xl focus:outline-none focus:ring-4 focus:ring-[#D9961A]/30 sm:bottom-6 sm:right-6 sm:px-4"
+        className="fixed bottom-5 right-4 z-40 flex h-10 w-10 items-center justify-center rounded-full bg-[#075A3A] text-base font-black text-[#F4C25E] shadow-lg shadow-[#075A3A]/25 ring-1 ring-white/20 transition hover:-translate-y-0.5 hover:bg-[#043D28] focus:outline-none focus:ring-4 focus:ring-[#D9961A]/30 sm:bottom-6 sm:right-6 sm:h-11 sm:w-11"
         aria-label="Open Staff Help Center"
         title="Open Staff Help Center"
       >
-        <span className="flex h-7 w-7 items-center justify-center rounded-lg bg-white/12 text-[#F4C25E]">
-          <LifeBuoy className="h-[1.1rem] w-[1.1rem]" />
-        </span>
-        <span className="hidden sm:inline">Help Center</span>
+        <span aria-hidden="true">?</span>
       </button>
 
       {open &&
