@@ -1,9 +1,18 @@
 import type { NextConfig } from "next";
+import { networkInterfaces } from "node:os";
+
+const localIpv4Addresses = Object.values(networkInterfaces())
+  .flatMap((addresses) => addresses ?? [])
+  .filter((address) => address.family === "IPv4" && !address.internal)
+  .map((address) => address.address);
 
 const nextConfig: NextConfig = {
-  allowedDevOrigins: ["192.168.1.108"],
+  allowedDevOrigins: localIpv4Addresses,
   experimental: {
     viewTransition: true,
+    // Keep the proxy above the application's 20 MB submission limit. This
+    // includes multipart metadata and matches PHP's 40 MB request ceiling.
+    proxyClientMaxBodySize: "40mb",
     // Multipart uploads can legitimately exceed Next's 30-second rewrite
     // proxy default, especially when multiple users submit concurrently.
     proxyTimeout: 300_000,

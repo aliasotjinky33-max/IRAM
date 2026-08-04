@@ -65,6 +65,12 @@ export async function apiRequest(
       error,
     });
 
+    if (API_URL.startsWith("/")) {
+      throw new Error(
+        "The request was interrupted while passing through the local API proxy. If you are uploading files, verify the upload limit and retry."
+      );
+    }
+
     throw new Error(
       `Cannot connect to the Laravel server at ${API_URL}. Check your network IP, Laravel server, and firewall.`
     );
